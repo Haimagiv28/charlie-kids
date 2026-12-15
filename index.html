@@ -604,4 +604,15 @@ $('parX').innerHTML=UI.x;$('moon').innerHTML=ic('crescent-moon');
 const lv=()=>{voices=syn?syn.getVoices():[];if(!$('par').hidden)vsel()};lv();if(syn)syn.onvoiceschanged=lv;
 setLang('he');show('welcome');if(S.limit&&S.used>=S.limit*60)bye(true);
 }
-</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
+</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>(()=>{const $=i=>document.getElementById(i),box=document.createElement('div');box.innerHTML='<h3>עדכונים</h3><p id="ver">גרסה 15.12.2026 14:02</p><button class="play" id="upd">בדיקת עדכון</button>';$('gbtn').closest('#acc,section,div').after(box);
+if(!('serviceWorker'in navigator))return box.remove();const sw=navigator.serviceWorker;let reg,ready=false,forced=false,last=Date.now();
+const safe=()=>forced||!document.body.dataset.lock&&$('par').hidden&&(document.hidden||!$('welcome').hidden||!$('who').hidden);
+const go=()=>{if(ready&&safe()){ready=false;location.reload()}};
+sw.addEventListener('message',e=>{if(e.data=='new-version'){e.ports[0].postMessage(1);ready=true;go()}});sw.startMessages&&sw.startMessages();
+document.addEventListener('click',()=>setTimeout(go,50));
+const check=()=>{last=Date.now();return reg?reg.update():Promise.reject()};
+document.addEventListener('visibilitychange',()=>{go();if(!document.hidden&&Date.now()-last>6e4)check().catch(()=>{})});
+addEventListener('load',()=>sw.register('sw.js').then(r=>reg=r));
+$('upd').onclick=async()=>{const m=$('ver');forced=true;if(ready)return go();m.textContent='בודק...';try{await check();if(reg.installing||reg.waiting){m.textContent='מוריד עדכון, האפליקציה תיפתח מחדש לבד';return}if(!ready){forced=false;m.textContent='גרסה 15.12.2026 14:02. זו הגרסה האחרונה'}}catch(_){forced=false;m.textContent='גרסה 15.12.2026 14:02. אין חיבור לאינטרנט'}};
+})()
+</script></body></html>

@@ -1,5 +1,8 @@
-// keeps the whole app on the device, so it also works without internet
-const V='charlie-362cb42cb2',F=["./", "index.html", "cloud.js", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "he.mp3", "en.mp3", "fx.mp3"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('charlie-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.pathname.startsWith('/__/'))return;e.respondWith(caches.open(V).then(async c=>await c.match(e.request,{ignoreSearch:true})||(e.request.mode=='navigate'&&await c.match('index.html'))||fetch(e.request)))});
+// keeps the whole app on the device, so it also works without internet. Voices sit in their own cache, so an update is small
+const V='charlie-857dd10d50',M='charlie-audio-78e4ad67ed',F=["./", "index.html", "cloud.js", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"],A=["he.mp3", "en.mp3", "fx.mp3"],SEED=true;
+const audio=async()=>{const c=await caches.open(M);for(const f of A){if(await c.match(f))continue;let r=SEED&&await caches.match(f);if(!r)r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok)throw new Error(f);await c.put(f,r)}};
+self.addEventListener('install',e=>e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))),audio()]).then(()=>self.skipWaiting())));
+// an open page is asked to reload when it suits the child; pages from before this version cannot answer, so they are reloaded
+const refresh=async()=>{for(const c of await self.clients.matchAll({type:'window'})){const ok=await new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=()=>r(true);c.postMessage('new-version',[m.port2]);setTimeout(()=>r(false),1500)});if(!ok)c.navigate(c.url).catch(()=>{})}};
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=(await caches.keys()).filter(x=>x.startsWith('charlie-')&&x!=V&&x!=M);await Promise.all(old.map(x=>caches.delete(x)));await self.clients.claim();if(old.length)refresh()})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.pathname.startsWith('/__/'))return;e.respondWith((async()=>{const o={ignoreSearch:true},c=await caches.open(V);return await c.match(e.request,o)||await (await caches.open(M)).match(e.request,o)||(e.request.mode=='navigate'&&await c.match('index.html'))||fetch(e.request)})())});
