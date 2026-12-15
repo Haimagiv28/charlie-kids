@@ -191,6 +191,8 @@ body[data-lock=play] #qHome{display:none}body[data-lock=play] #opts.two:has(#mor
 <section class="scr" id="bye" hidden><div class="m" id="moon"></div><b id="byeT"></b><p id="byeP"></p><button class="round parent" id="p2"></button></section>
 <section class="scr" id="up" hidden style="z-index:7;background:#ffe9a8;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px"><div id="upI"></div><b id="upT" style="font-size:clamp(32px,7vw,54px);line-height:1.1"></b><p id="upP" style="margin:0;font-size:22px"></p><button class="play" id="upGo"></button></section>
 <style>
+.bal .real{border-radius:50%!important}.ph{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}.ph>svg{width:44px;height:44px;flex:none}.ph b{flex:1;min-width:64px;font-size:19px}.ph span{position:relative;width:64px;height:64px}.ph span img{width:64px;height:64px;border-radius:16px;display:block}.ph span button{position:absolute;inset:-10px auto auto -10px;width:44px;height:44px;display:grid;place-items:center}.ph span button::before{content:"×";width:26px;height:26px;border-radius:50%;background:#a5321a;color:#fff;font-size:20px;line-height:25px}.ph .add{min-height:48px;border-radius:24px;padding:0 16px;background:#efe4cc}.ph .add.w{background:#2f7d3c;color:#fff}#phE{border-radius:16px;padding:12px 14px;background:#ffe0d6}
+#crop{position:fixed;inset:0;z-index:14;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}#crop[hidden]{display:none}#crop b{font-size:26px}#crop p{margin:0;font-size:17px}#crop canvas{width:min(84vw,52vh,360px);height:auto;border-radius:20%;touch-action:none;cursor:grab;background:#fff}#crop label{display:flex;gap:12px;align-items:center;font-size:17px}#crop input{width:200px;height:44px}#crop>div{display:flex;gap:12px}#cropN{background:#efe4cc;color:var(--ink)}
 #prog{background:#fff;border-radius:24px;padding:16px;margin-top:10px}
 .kt{display:flex;align-items:center;gap:12px}.kt svg{width:64px;height:64px;flex:none}.kt b{font-size:26px;line-height:1.1;display:block}
 .mv{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.mv button{min-height:48px;border-radius:24px;padding:0 18px;background:#efe4cc}.mv .go{background:#2f7d3c;color:#fff}
@@ -202,6 +204,7 @@ body[data-lock=play] #qHome{display:none}body[data-lock=play] #opts.two:has(#mor
 </style>
 <section class="scr" id="par" dir="rtl" lang="he" hidden><header><h2>להורים</h2><button class="round" id="parX" aria-label="סגירה"></button></header><div>
 <h3>ההתקדמות</h3><div class="seg" id="pk"></div><div id="prog"></div>
+<h3>תמונות המשפחה</h3><p>מוסיפים תמונה אמיתית של סבא, סבתא או כל אחד אחר, והילד יראה אותה במקום הציור, גם במשחקים. אפשר עד 3 תמונות לכל אחד, למשל לשני סבים.</p><div id="phs"></div><p id="phE" role="alert" hidden></p><div id="phC" hidden><p id="phT"></p><div class="seg" id="phO"></div></div><p id="phL" style="font-size:16px">התמונות נשמרות רק במכשיר הזה.</p><input type="file" id="phF" accept="image/*" hidden>
 <div id="acc" hidden><h3>חשבון</h3><p id="accT"></p><button id="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.600-.2-2.300H12v4.500h6.200a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.600z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0 0 12 23.500z"/><path fill="#FBBC05" d="M5.600 14.200a7 7 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 0 0 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg><span id="gtx"></span></button></div>
 <p id="local" style="font-size:16px">ההתקדמות נשמרת רק בדפדפן ובמכשיר הזה.</p>
 <h3>זמן משחק</h3><p>בסוף הזמן מופיע מסך פרידה רגוע, ורק מבוגר יכול לפתוח אותו.</p><div class="seg" id="lim"></div>
@@ -213,6 +216,7 @@ body[data-lock=play] #qHome{display:none}body[data-lock=play] #opts.two:has(#mor
 <h3>איך משחקים לפי גיל</h3><p><b>פעוטון (2):</b> מעט תמונות גדולות, קופסת הפתעה, ״איפה?״ ו״מה שומעים?״<br><b>גן קטן (3):</b> כל הקטגוריות, מספרים עד 5, צללים, מיון וזיכרון קטן.<br><b>גן גדול (4):</b> כמה יש, מה לא שייך, מה נעלם, דוגמאות וצביעת אותיות.<br><b>גן חובה (5):</b> חיבור, אות פותחת וזיכרון גדול.<br><b>כיתה א׳ (6+):</b> קריאת מילים, בניית מילה, חיסור.<br>הכיתה נקבעת לפי הגיל, ואפשר לשנות אותה כאן בכל רגע.</p>
 <div id="fsw"><h3>מסך מלא</h3><div class="seg"><button id="fs">מסך מלא</button></div></div>
 <p style="margin-top:28px;font-size:14px">איורים: Fluent Emoji של Microsoft, ברישיון MIT.<br>קולות הילדים בעברית (אותיות, צבעים, מספרים): Daniel Mariano ו־Benjamin Mariano, מתוך GCompris, ברישיון GPL.<br>שאר המילים בעברית: קול ממוחשב של <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs (elevenlabs.io)</a>, קול Maya, בתוכנית חינמית לשימוש לא מסחרי. אנגלית: קול ממוחשב Kokoro, ברישיון Apache 2.0.<br>קולות של חיות וכלי תחבורה, קוצרו ועוצמתם הותאמה: מאגר ESC-50 (freesound.org): <span dir="ltr">acclivity – CC-BY-NC, Bobby Beck – CC0, sazman – CC-BY, dobroide – CC-BY, TheAcidRomance – CC0, reinsamba – CC-BY, cognito perceptu – CC0, lonemonk – CC-BY, Terwelp – CC-BY, dwareing – CC0, Rodney Gilliam – CC-Sampling+</span>. GCompris: ברווז, סוס, ינשוף (GPL). Stendhal: <span dir="ltr">Info-farmer, nps.gov – public domain; straget – CC BY 3.0; AntumDeluge, vataaa – CC0</span>. VoxeLibre: <span dir="ltr">Garuda1982 – CC BY 3.0</span>.<br>השימוש בהקלטות מיועד לשימוש ביתי ולא מסחרי.</p></div></section>
+<div id="crop" dir="rtl" lang="he" role="dialog" aria-label="חיתוך התמונה" hidden><b id="cropT"></b><p>גוררים את התמונה עד שהפנים במרכז.</p><canvas id="cropC" width="360" height="360"></canvas><label>הגדלה<input type="range" id="cropZ" min="1" max="5" step=".01" value="1"></label><div><button class="play" id="cropY">שמירה</button><button class="play" id="cropN">ביטול</button></div></div>
 <div id="hold" hidden></div><div id="rain"></div>
 
 <script>
@@ -302,7 +306,7 @@ const strip=s=>s.replace(/[֑-ֽֿ-ׇ]/g,'');
 const the=w=>{const b=w[0],m=(w.match(/^.([ְ-ׇ]*)/)||[])[1]||'';
   if(/[חעה]/.test(b)&&m.includes('ָ'))return'הֶ'+w;if(/[אער]/.test(b))return'הָ'+w;
   if(/[חה]/.test(b)||m.includes('ּ'))return'הַ'+w;const sd=/[ׁׂ]/.test(w[1])?2:1;return'הַ'+w.slice(0,sd)+'ּ'+w.slice(sd)};
-const list=c=>(c.id=='letters'?(lang=='he'?heL:enL):c.a).slice(0,c.n[Math.min(S.age,5)-2]);
+const list=c=>{const A=c.id=='letters'?(lang=='he'?heL:enL):c.a,n=c.n[Math.min(S.age,5)-2];return c.id=='family'?A.filter((x,i)=>i<n||shots(x).length):A.slice(0,n)};
 const nm=x=>x.nm||x[lang];
 const shown=x=>lang=='he'?nm(x).replace(', ',' / '):nm(x);
 const ask=x=>{const w=nm(x),h=lang=='he';switch(cat.id){
@@ -311,10 +315,16 @@ const ask=x=>{const w=nm(x),h=lang=='he';switch(cat.id){
   case'letters':return h?`יֵשׁ לִלְחוֹץ עַל הָאוֹת ${w}`:`Where is the letter ${w}?`;
   case'feel':return h?`מִי ${w.split(', ')[0]}?`:`Who is ${w}?`}
   return h?x.hq||`אֵיפֹה ${the(w)}?`:x.qe||`Where is the ${w}?`};
-const pic=(x,n=0)=>x.g?`<span class="gl" style="--g:${GC[n%6]}" dir="ltr">${x.g}</span>`:x.h?blob(x.h):x.v||ic(x.i);
+const PKEY='charlie-photos',okP=u=>typeof u=='string'&&u.length<9e4&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
+const cleanP=m=>{const R={};for(const x of family){const a=m&&Array.isArray(m[x.i])?m[x.i].filter(okP).slice(0,3):[];if(a.length)R[x.i]=a}return R};
+let PH={on:0,u:0,m:{}},turn=0;try{const p=JSON.parse(localStorage.getItem(PKEY));if(p)PH={on:p.on?1:0,u:+p.u||0,r:+p.r||0,m:cleanP(p.m)}}catch(e){}
+const shots=x=>family.includes(x)&&PH.m[x.i]||[];const hasP=()=>Object.keys(PH.m).length>0;
+const photo=x=>{const a=shots(x);return a.length?a[turn%a.length]:''};
+const im=x=>{const p=photo(x);return p?`<svg viewBox="0 0 32 32" aria-hidden="true" class="real" style="border-radius:20%"><image href="${p}" width="32" height="32"/></svg>`:ic(x.i)};
+const pic=(x,n=0)=>x.g?`<span class="gl" style="--g:${GC[n%6]}" dir="ltr">${x.g}</span>`:x.h?blob(x.h):x.v||im(x);
 // ---- screens
 const SC=['welcome','who','new','gms','age','home','cat','item','quiz','play','trace'];let cur='welcome',P={};
-const show=s=>{if(P.stop){const f=P.stop;P={};f()}cur=s;if(s!='play')$('arena').innerHTML='';setTimeout(drawLock);SC.forEach(k=>$(k).hidden=k!=s);["crit","house"].forEach(k=>$(k).style.display=s=="welcome"?"":"none")};
+const show=s=>{turn++;if(P.stop){const f=P.stop;P={};f()}cur=s;if(s!='play')$('arena').innerHTML='';setTimeout(drawLock);SC.forEach(k=>$(k).hidden=k!=s);["crit","house"].forEach(k=>$(k).style.display=s=="welcome"?"":"none")};
 const tint=c=>document.documentElement.style.setProperty('--c',c);
 const setLang=l=>{lang=l;const h=l=='he',d=document.documentElement;d.lang=l;d.dir=h?'rtl':'ltr';
   const fwd=h?UI.l:UI.r,bk=h?UI.r:UI.l,lab=(id,v,a)=>{$(id).innerHTML=v;$(id).setAttribute('aria-label',a)};
@@ -336,8 +346,8 @@ const HUB=['pop','peek','find','drag','puz','sound','mem','paint','music','shado
 const tx=(a,f,z=15)=>`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="22" text-anchor="middle" direction="ltr" font-size="${z}" font-weight="700" fill="${f}">${a}</text></svg>`;
 const HI={pop:ic('balloon'),peek:ic('wrapped-gift'),find:ic('magnifying-glass-tilted-left'),drag:ic('backhand-index-pointing-up'),puz:ic('puzzle-piece'),sound:ic('ear'),mem:ic('flower-playing-cards'),paint:ic('artist-palette'),music:ic('musical-keyboard'),shadow:ic('bust-in-silhouette'),sort:ic('basket'),simon:ic('parrot'),order:tx('1→3','#1f6fb5',13),odd:ic('thinking-face'),gone:ic('top-hat'),pat:ic('prayer-beads'),more:ic('bar-chart'),count:tx('1·2·3','#1f6fb5',12),sum:tx('2+1','#c0341a'),minus:tx('3−1','#7a3fb0'),first:ic('pencil'),read:ic('open-book'),spell:ic('crayon')};
 const lvOK=k=>(ARC[k]||GAMES[k][0]).split(' ').includes(''+(S.age||2));
-const catsFor=k=>CATS.filter(c=>c.n[Math.min(S.age||2,5)-2]&&(ARC[k]?c.id!='letters'&&c.id!='nums'&&c.id!='colors'&&c.id!='shapes':GAMES[k][1](c)));
-const openGames=()=>{tint(cat.t);$('gmsT').textContent=cat[lang];$('games').innerHTML=[...Object.keys(GAMES).filter(g=>GAMES[g][0].includes(S.age)&&GAMES[g][1](cat)),...['pop','drag','puz'].filter(g=>lvOK(g)&&pics(cat))].map(g=>`<button class="tile" id="g-${g}" data-g="${g}">${HI[g]}${t()[g]}</button>`).join('');show('gms')};
+const catsFor=k=>CATS.filter(c=>!(k=='drag'&&c.id=='family'&&hasP())&&c.n[Math.min(S.age||2,5)-2]&&(ARC[k]?c.id!='letters'&&c.id!='nums'&&c.id!='colors'&&c.id!='shapes':GAMES[k][1](c)));
+const openGames=()=>{tint(cat.t);$('gmsT').textContent=cat[lang];$('games').innerHTML=[...Object.keys(GAMES).filter(g=>GAMES[g][0].includes(S.age)&&GAMES[g][1](cat)),...['pop','drag','puz'].filter(g=>lvOK(g)&&pics(cat)&&!(g=='drag'&&cat.id=='family'&&hasP()))].map(g=>`<button class="tile" id="g-${g}" data-g="${g}">${HI[g]}${t()[g]}</button>`).join('');show('gms')};
 const openCat=c=>{cat=c;tint(c.t);$('catT').textContent=c[lang];
   $('items').innerHTML=list(c).map((x,n)=>`<button class="tile" data-n="${n}">${pic(x,n)}${x.g&&c.id=='letters'?'':`<span class="nk">${shown(x)}</span>`}</button>`).join('');show('cat');$('items').scrollTop=0};
 const item=()=>list(cat)[idx];
@@ -423,7 +433,7 @@ const flip=async b=>{const g=Q,i=+b.dataset.m;if(g.busy||g.up.includes(b)||b.cla
 // build the word from its letters
 const startSpell=()=>{Q={k:'spell',r:0,seen:[],c:cat};spell()};
 const spell=()=>{if(hub&&Q.r)mixCat('spell');const A=pool('spell');let left=A.filter(x=>!Q.seen.includes(x));if(!left.length)left=A;const x=Q.x=shuf(left)[0];Q.seen.push(x);Q.w=[...letters(x)];Q.i=0;Q.miss=0;Q.busy=false;dots();
-  $('q').className='col';$('q').innerHTML=`<button class="round" id="qs" aria-label="${t().say}">${UI.say}</button><span class="pic">${ic(x.i)}</span><div id="word" style="flex-basis:100%">${Q.w.map(()=>'<span></span>').join('')}</div>`;
+  $('q').className='col';$('q').innerHTML=`<button class="round" id="qs" aria-label="${t().say}">${UI.say}</button><span class="pic">${im(x)}</span><div id="word" style="flex-basis:100%">${Q.w.map(()=>'<span></span>').join('')}</div>`;
   const extra=shuf((lang=='he'?heL:enL).map(l=>lang=='he'?l.g:l.g2).filter(g=>!Q.w.includes(g))).slice(0,2);$('opts').className='sp';$('opts').innerHTML=shuf([...Q.w,...extra]).map(g=>`<button class="tile" data-s="${g}">${g}</button>`).join('');say(t().spellS,nm(x))};
 const put=async b=>{if(Q.busy)return;if(b.dataset.s!=Q.w[Q.i]){Q.miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);return say(nm(Q.x))}
   b.classList.add('used');$('word').children[Q.i++].textContent=b.dataset.s;ding([600+Q.i*60]);if(Q.i<Q.w.length)return;Q.busy=true;Q.r++;dots();record(Q.miss<2);const g=Q;await say(shuf(t().good)[0],nm(Q.x));await wait(400);if(Q!=g||cur!='quiz')return;Q.r<ROUNDS?spell():finish()};
@@ -466,7 +476,7 @@ const dragG=()=>{const me=P,a=$('arena'),n={2:2,3:3,4:4,5:5}[S.age]||4;let rd=0;
         if(s&&s[0]<w*.75)ms++;p.classList.add('rt');p.style.transform=''}})};go()};
 // picture puzzle: drag a piece onto another, or tap two pieces, to swap them
 const puzG=()=>{const me=P,a=$('arena'),[c,r]={2:[2,1],3:[2,2],4:[3,2],5:[3,3],6:[4,3]}[S.age]||[2,2];let rd=0;
-  const go=()=>{if(P!=me)return;if(hub&&rd)mixCat('puz');const x=shuf(list(cat).filter(y=>y.i))[0],R=ar(),W=R.width>R.height*1.2,ref=W?Math.min(R.height*.5,180):Math.min(R.height*.2,120),side=W?Math.min(R.height-12,560):Math.min(R.width-32,R.height*.72,520),n=c*r,art=`<i style="inset:0;background:conic-gradient(from 20deg,#ffd1dc,#ffe08a,#bfe8a0,#9fe0dc,#a9c8ff,#d9b8ff,#ffd1dc)"></i><i style="inset:3%">${ic(x.i).replace('<svg','<svg style="width:100%;height:100%"')}</i>`;
+  const go=()=>{if(P!=me)return;if(hub&&rd)mixCat('puz');const x=shuf(list(cat).filter(y=>y.i))[0],R=ar(),W=R.width>R.height*1.2,ref=W?Math.min(R.height*.5,180):Math.min(R.height*.2,120),side=W?Math.min(R.height-12,560):Math.min(R.width-32,R.height*.72,520),n=c*r,art=`<i style="inset:0;background:conic-gradient(from 20deg,#ffd1dc,#ffe08a,#bfe8a0,#9fe0dc,#a9c8ff,#d9b8ff,#ffd1dc)"></i>${photo(x)?`<i style="inset:0"><img src="${photo(x)}" alt="" draggable="false" style="width:100%;height:100%;display:block"></i>`:`<i style="inset:3%">${ic(x.i).replace('<svg','<svg style="width:100%;height:100%"')}</i>`}`;
     let ord=[...Array(n).keys()],sel=null,done=false;do ord=shuf(ord);while(ord.every((v,i)=>v==i)||(n>3&&ord.filter((v,i)=>v==i).length>n/2));
     a.innerHTML=`<div class="ref" style="width:${ref}px;height:${ref}px;left:calc(50% - ${W?side/2+ref+24:ref/2}px);top:0">${art}</div><div class="puz" style="width:${side}px;height:${side}px;left:calc(50% - ${side/2}px);top:${W?4:ref+14}px;grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)"></div>`;const G=a.querySelector('.puz');
     const draw=()=>G.innerHTML=ord.map((v,i)=>`<div data-i="${i}"><i style="width:${c*100}%;height:${r*100}%;left:${-(v%c)*100}%;top:${-(v/c|0)*100}%">${art}</i></div>`).join('');draw();say(t().hi);
@@ -527,7 +537,7 @@ document.addEventListener('click',()=>{if(reFs&&lockAt){reFs=false;full()}},true
 // a sideways swipe is the phone's Back: every tap adds a step, so Back returns one screen and does not close the app
 if(window.top===window){let hd=(history.state&&history.state.n)||0;const BK={who:'whoBack',new:'newBack',age:'ageBack',home:'toWelcome',cat:'catBack',gms:'gmsBack',item:'itemBack',trace:'traceBack',quiz:'quizBack',play:'playBack'};
   document.addEventListener('click',e=>{if(e.isTrusted&&hd<8){hd++;history.pushState({n:hd},'')}},true);
-  addEventListener('popstate',e=>{const n=(e.state&&e.state.n)||0,f=n>hd;hd=n;if(f)return;if(!$('par').hidden)return $('parX').click();if(!$('bye').hidden)return;if(!$('up').hidden)return $('upGo').click();if(lockAt=='play'||lockAt&&cur=='home'){history.forward();return toast(t().unlock)}const b=BK[cur];b&&$(b).click()})}
+  addEventListener('popstate',e=>{const n=(e.state&&e.state.n)||0,f=n>hd;hd=n;if(f)return;if(!$('crop').hidden)return $('cropN').click();if(!$('par').hidden)return $('parX').click();if(!$('bye').hidden)return;if(!$('up').hidden)return $('upGo').click();if(lockAt=='play'||lockAt&&cur=='home'){history.forward();return toast(t().unlock)}const b=BK[cur];b&&$(b).click()})}
 // ---- taps
 const on=(id,f)=>$(id).addEventListener('click',f),near=(e,s)=>e.target.closest(s);
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{audio();load('fx');load(b.dataset.lang);setLang(b.dataset.lang);openWho()});
@@ -574,10 +584,30 @@ on('prog',e=>{const k=live().find(k=>k.id==pid);let b=near(e,'[data-l]');if(b){p
   if(b&&k){const d=+b.dataset.m;k.lvl=Math.max(2,Math.min(6,k.lvl+d));k.up=d>0?1:0;k.u=Date.now();saveK();if(k.id==K.cur){S.age=k.lvl;save();moved=true}return prog()}
   if(near(e,'#kDel')&&k){if(delAsk!=k.id){delAsk=k.id;return prog()}k.del=1;k.name='';k.st={};k.days={};k.u=Date.now();if(K.cur==k.id)K.cur='';delAsk='';moved=true;saveK();prog()}});
 let moved=false;
-const account=()=>{const c=window.CLOUD;$('acc').hidden=!c;$('local').hidden=!!(c&&c.user);if(!c)return;$('accT').textContent=c.error||(c.user?'מחוברים בתור '+(c.user.email||c.user.displayName||'')+'. ההתקדמות נשמרת בחשבון ומסתנכרנת בין המכשירים.':'התחברות שומרת את ההתקדמות ומציגה אותה גם בטלפון של ההורה.');$('gtx').textContent=c.user?'התנתקות':'התחברות עם Google'};
+// ---- family photos chosen by the parent
+let phK='',img=null,cropS=1,cropL=0,cropU=0;
+const phErr=m=>{$('phE').textContent=m||'';$('phE').hidden=!m};
+const photos=()=>{$('phs').innerHTML=family.map(x=>{const a=shots(x),n=strip(x.he);return`<div class="ph">${ic(x.i)}<b>${n}</b>${a.map((u,i)=>`<span><img src="${u}" alt="${n}"><button data-d="${i}" data-k="${x.i}" aria-label="מחיקת תמונה של ${n}"></button></span>`).join('')}${a.length<3?`<button class="add" data-k="${x.i}" id="ph-${x.i}">${a.length?'עוד תמונה':'הוספת תמונה'}</button>`:''}</div>`}).join('');
+  const c=window.CLOUD,u=c&&c.user;$('phC').hidden=!u;$('phL').hidden=!!(u&&PH.on);$('phT').textContent=PH.on?'התמונות נשמרות גם בחשבון ומופיעות בכל מכשיר שמחובר אליו. מי שמנהל את האפליקציה יכול טכנית לגשת אליהן.':'אפשר לשמור את התמונות גם בחשבון, כדי שיופיעו בכל המכשירים שלכם. מי שמנהל את האפליקציה יוכל טכנית לגשת אליהן.';
+  $('phO').innerHTML=[[0,'רק במכשיר הזה'],[1,'גם בחשבון']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${PH.on==v}">${l}</button>`).join('')};
+const keepP=(N,push=true)=>{try{localStorage.setItem(PKEY,JSON.stringify(N))}catch(e){phErr('אין מקום פנוי לשמירת התמונה במכשיר. אפשר למחוק תמונה אחרת ולנסות שוב.');return false}PH=N;photos();moved=true;if(push&&window.CLOUD&&window.CLOUD.user&&window.CLOUD.photos)window.CLOUD.photos(push=='off');return true};
+const cropD=()=>{const c=$('cropC'),x=c.getContext('2d'),w=c.width,k=w/Math.min(img.naturalWidth,img.naturalHeight)*cropS,W=img.naturalWidth*k,H=img.naturalHeight*k;cropL=Math.max(-(W-w)/2,Math.min((W-w)/2,cropL));cropU=Math.max(-(H-w)/2,Math.min((H-w)/2,cropU));x.fillStyle='#fff';x.fillRect(0,0,w,w);x.imageSmoothingQuality='high';x.drawImage(img,(w-W)/2+cropL,(w-H)/2+cropU,W,H)};
+const cropX=()=>{$('crop').hidden=true;if(img)URL.revokeObjectURL(img.src);img=null};
+on('phs',e=>{const b=near(e,'[data-k]');if(!b)return;const k=b.dataset.k;phErr();if(b.dataset.d!=null){if(!b.dataset.s){b.dataset.s=1;b.parentNode.style.opacity=.45;phErr('לחיצה נוספת על ה־× תמחק את התמונה.');return setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.parentNode.style.opacity='';phErr()}},4000)}const m={...PH.m},a=m[k].filter((_,i)=>i!=b.dataset.d);a.length?m[k]=a:delete m[k];return keepP({...PH,u:Date.now(),m})}phK=k;$('phF').value='';$('phF').click()});
+$('phF').onchange=()=>{const f=$('phF').files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;cropS=1;cropL=cropU=0;$('cropZ').value=1;$('cropT').textContent='תמונה של '+strip(family.find(x=>x.i==phK).he);$('crop').hidden=false;cropD()};i.onerror=()=>{URL.revokeObjectURL(i.src);phErr('לא הצלחנו לפתוח את הקובץ הזה. נסו תמונה אחרת, או צילום מסך שלה.')};i.src=URL.createObjectURL(f)};
+$('cropZ').oninput=e=>{const z=+e.target.value;cropL*=z/cropS;cropU*=z/cropS;cropS=z;img&&cropD()};
+{const c=$('cropC'),F=new Map();let d0=0,z0=1;const gap=()=>{const[a,b]=[...F.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}F.set(e.pointerId,[e.clientX,e.clientY]);if(F.size==2){d0=gap();z0=cropS}};
+c.onpointermove=e=>{const p=F.get(e.pointerId);if(!p||!img)return;const q=c.width/c.getBoundingClientRect().width;if(F.size==1){cropL+=(e.clientX-p[0])*q;cropU+=(e.clientY-p[1])*q}F.set(e.pointerId,[e.clientX,e.clientY]);if(F.size==2&&d0){const z=Math.max(1,Math.min(5,z0*gap()/d0));cropL*=z/cropS;cropU*=z/cropS;cropS=z;$('cropZ').value=z}cropD()};c.onpointerup=c.onpointercancel=e=>{F.delete(e.pointerId);d0=0}}
+on('cropN',cropX);on('cropY',()=>{if(!img)return;cropD();const c=$('cropC');let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>34e3&&q>.4)u=c.toDataURL('image/jpeg',q-=.08);const a=[...(PH.m[phK]||[]),u].slice(0,3);if(JSON.stringify(PH.m).length+u.length>7e5)phErr('הגענו למספר התמונות המרבי. אפשר למחוק תמונה אחת ולנסות שוב.');else if(keepP({...PH,u:Date.now(),m:{...PH.m,[phK]:a}}))phErr();cropX()});
+on('phO',e=>{const b=near(e,'[data-v]');if(b&&+b.dataset.v!=PH.on)keepP({...PH,on:+b.dataset.v,u:Date.now()},+b.dataset.v||'off')});
+const account=()=>{photos();const c=window.CLOUD;$('acc').hidden=!c;$('local').hidden=!!(c&&c.user);if(!c)return;$('accT').textContent=c.error||(c.user?'מחוברים בתור '+(c.user.email||c.user.displayName||'')+'. ההתקדמות נשמרת בחשבון ומסתנכרנת בין המכשירים.':'התחברות שומרת את ההתקדמות ומציגה אותה גם בטלפון של ההורה.');$('gtx').textContent=c.user?'התנתקות':'התחברות עם Google'};
 on('gbtn',()=>{const c=window.CLOUD;if(c)c.user?c.out():c.login()});
 // used by the installable version: newest copy of each child wins
-window.CHARLIE={get:()=>K.kids,merge:a=>{let ch=false;for(const r of a||[]){if(!r||!r.id)continue;const i=K.kids.findIndex(k=>k.id==r.id);if(i<0){K.kids.push(r);ch=true}else if((r.u||0)>(K.kids[i].u||0)){K.kids[i]=r;ch=true}}if(ch){saveK(1);const k=kid();if(k&&cur=='home'&&S.age!=k.lvl)enter(k.id);if(cur=='who')openWho();if(!$('par').hidden)prog()}return ch},account:()=>{account();if(!$('par').hidden)prog()},clear:()=>{K={kids:[],cur:''};saveK(1);document.documentElement.dir='rtl';show('welcome')}};
+// remote: what the account holds. true means this device has something newer to send
+const mergeP=d=>{const pu=+d.pu||0;if(!pu)return!!PH.on;if(!PH.on&&PH.r==pu)return false;if(pu<=PH.u&&PH.on)return pu<PH.u;if(!d.pon){if(PH.on)keepP({...PH,on:0,u:pu},false);return false}let rm={};try{rm=cleanP(JSON.parse(d.photos))}catch(e){}
+  if(PH.on||!hasP()){keepP({on:1,u:pu,r:pu,m:rm},false);return false}
+  const m={};for(const x of family){const a=rm[x.i]||[],b=(PH.m[x.i]||[]).filter(u=>!a.includes(u)),c=[...a,...b].slice(0,3);if(c.length)m[x.i]=c}keepP({on:0,u:PH.u,r:pu,m},false);return false};
+window.CHARLIE={photos:()=>({photos:PH.on?JSON.stringify(PH.m):'',pon:PH.on,pu:PH.u}),mergeP,get:()=>K.kids,merge:a=>{let ch=false;for(const r of a||[]){if(!r||!r.id)continue;const i=K.kids.findIndex(k=>k.id==r.id);if(i<0){K.kids.push(r);ch=true}else if((r.u||0)>(K.kids[i].u||0)){K.kids[i]=r;ch=true}}if(ch){saveK(1);const k=kid();if(k&&cur=='home'&&S.age!=k.lvl)enter(k.id);if(cur=='who')openWho();if(!$('par').hidden)prog()}return ch},account:()=>{account();if(!$('par').hidden)prog()},clear:()=>{if(PH.on)keepP({on:0,u:0,m:{}},false);K={kids:[],cur:''};saveK(1);document.documentElement.dir='rtl';show('welcome')}};
 let bip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').hidden=false});on('inst',()=>{if(bip){bip.prompt();bip=null;$('inst').hidden=true}});
 // ---- parents
 let hT,nT;document.querySelectorAll('.parent').forEach(b=>{
@@ -604,7 +634,7 @@ $('parX').innerHTML=UI.x;$('moon').innerHTML=ic('crescent-moon');
 const lv=()=>{voices=syn?syn.getVoices():[];if(!$('par').hidden)vsel()};lv();if(syn)syn.onvoiceschanged=lv;
 setLang('he');show('welcome');if(S.limit&&S.used>=S.limit*60)bye(true);
 }
-</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>(()=>{const $=i=>document.getElementById(i),box=document.createElement('div');box.innerHTML='<h3>עדכונים</h3><p id="ver">גרסה 15.12.2026 14:02</p><button class="play" id="upd">בדיקת עדכון</button>';$('gbtn').closest('#acc,section,div').after(box);
+</script><script src="firebase-config.js"></script><script src="cloud.js"></script><script>(()=>{const $=i=>document.getElementById(i),box=document.createElement('div');box.innerHTML='<h3>עדכונים</h3><p id="ver">גרסה 15.12.2026 14:22</p><button class="play" id="upd">בדיקת עדכון</button>';$('gbtn').closest('#acc,section,div').after(box);
 if(!('serviceWorker'in navigator))return box.remove();const sw=navigator.serviceWorker;let reg,ready=false,forced=false,last=Date.now();
 const safe=()=>forced||!document.body.dataset.lock&&$('par').hidden&&(document.hidden||!$('welcome').hidden||!$('who').hidden);
 const go=()=>{if(ready&&safe()){ready=false;location.reload()}};
@@ -613,6 +643,6 @@ document.addEventListener('click',()=>setTimeout(go,50));
 const check=()=>{last=Date.now();return reg?reg.update():Promise.reject()};
 document.addEventListener('visibilitychange',()=>{go();if(!document.hidden&&Date.now()-last>6e4)check().catch(()=>{})});
 addEventListener('load',()=>sw.register('sw.js').then(r=>reg=r));
-$('upd').onclick=async()=>{const m=$('ver');forced=true;if(ready)return go();m.textContent='בודק...';try{await check();if(reg.installing||reg.waiting){m.textContent='מוריד עדכון, האפליקציה תיפתח מחדש לבד';return}if(!ready){forced=false;m.textContent='גרסה 15.12.2026 14:02. זו הגרסה האחרונה'}}catch(_){forced=false;m.textContent='גרסה 15.12.2026 14:02. אין חיבור לאינטרנט'}};
+$('upd').onclick=async()=>{const m=$('ver');forced=true;if(ready)return go();m.textContent='בודק...';try{await check();if(reg.installing||reg.waiting){m.textContent='מוריד עדכון, האפליקציה תיפתח מחדש לבד';return}if(!ready){forced=false;m.textContent='גרסה 15.12.2026 14:22. זו הגרסה האחרונה'}}catch(_){forced=false;m.textContent='גרסה 15.12.2026 14:22. אין חיבור לאינטרנט'}};
 })()
 </script></body></html>
