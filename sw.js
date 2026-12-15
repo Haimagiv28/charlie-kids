@@ -1,5 +1,5 @@
 // keeps the whole app on the device, so it also works without internet. Voices sit in their own cache, so an update is small
-const V='charlie-cc6f831857',M='charlie-audio-78e4ad67ed',F=["./", "index.html", "cloud.js", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"],A=["he.mp3", "en.mp3", "fx.mp3"],SEED=true;
+const V='charlie-30920c61cf',M='charlie-audio-78e4ad67ed',F=["./", "index.html", "cloud.js", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"],A=["he.mp3", "en.mp3", "fx.mp3"],SEED=true;
 const audio=async()=>{const c=await caches.open(M);for(const f of A){if(await c.match(f))continue;let r=SEED&&await caches.match(f);if(!r)r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok)throw new Error(f);await c.put(f,r)}};
 self.addEventListener('install',e=>e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))),audio()]).then(()=>self.skipWaiting())));
 // an open page is asked to reload when it suits the child; pages from before this version cannot answer, so they are reloaded
